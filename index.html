@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Lanka Global Deals - Global Shopping and Auto Parts">
+<title>Lanka Global Deals</title>
+<style>
+:root{--navy:#10243a;--blue:#1769e0;--green:#16a36a;--bg:#f4f7fb}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#172536}
+header{background:var(--navy);color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:21px;font-weight:bold}
+.logo span{color:#65b5ff}
+select,button,input,textarea{font:inherit}
+select{padding:10px;border-radius:8px;border:0}
+nav{background:white;padding:13px 5%;display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:var(--navy);text-decoration:none;font-weight:bold}
+.hero{margin:20px auto;padding:35px 22px;max-width:1100px;border-radius:18px;background:linear-gradient(120deg,#10243a,#1769e0);color:white}
+.hero h1{font-size:32px;margin:0 0 12px}
+.hero p{line-height:1.6}
+.search{display:flex;gap:8px;margin-top:20px}
+.search input{flex:1;min-width:0;padding:13px;border:0;border-radius:8px}
+button{border:0;border-radius:8px;padding:12px 16px;background:var(--green);color:white;font-weight:bold;cursor:pointer}
+main{max-width:1100px;margin:auto;padding:0 16px 40px}
+h2{color:var(--navy);margin-top:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card{background:white;padding:18px;border-radius:13px;box-shadow:0 3px 14px #10243a10}
+.card h3{margin:8px 0;color:var(--navy)}
+.emoji{font-size:38px}
+.card p{color:#596879;line-height:1.5}
+.small{font-size:12px;color:#718096}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{font-size:13px}
+.secondary{background:var(--blue)}
+section{scroll-margin-top:15px}
+.panel{background:white;padding:20px;border-radius:13px;margin-top:18px}
+form{display:grid;gap:12px}
+form input,form textarea,form select{width:100%;padding:12px;border:1px solid #ccd5df;border-radius:8px}
+footer{background:var(--navy);color:white;text-align:center;padding:25px;margin-top:30px}
+@media(max-width:550px){.hero h1{font-size:25px}.search{flex-direction:column}nav{gap:13px;font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">LANKA <span>GLOBAL DEALS</span></div>
+ <select id="language" onchange="setLanguage(this.value)" aria-label="Language">
+  <option value="si">🇱🇰 සිංහල</option>
+  <option value="en">🇬🇧 English</option>
+  <option value="ta">🇱🇰 தமிழ்</option>
+  <option value="ar">🇦🇪 العربية</option>
+ </select>
+</header>
+<nav>
+ <a href="#home" data-i="home">මුල් පිටුව</a>
+ <a href="#shopping" data-i="shopping">Global Shopping</a>
+ <a href="#parts" data-i="parts">Auto Parts</a>
+ <a href="#request" data-i="request">කොටසක් සොයන්න</a>
+ <a href="#wishlist" data-i="wishlist">Wishlist</a>
+</nav>
+
+<div class="hero" id="home">
+ <h1 data-i="welcome">ලෝකයේ හොඳම ගනුදෙනු එකම තැනකින්!</h1>
+ <p data-i="tagline">SHOP SMART. SAVE MORE. ලොව පුරා භාණ්ඩ සහ වාහන අමතර කොටස් සොයන්න.</p>
+ <div class="search">
+  <input id="searchBox" placeholder="භාණ්ඩයක් හෝ Part Number එකක් සොයන්න...">
+  <button onclick="searchItems()" data-i="search">සොයන්න</button>
+ </div>
+</div>
+
+<main>
+<section id="shopping">
+ <h2 data-i="shoppingTitle">🌍 Global Shopping</h2>
+ <div class="grid" id="products">
+  <article class="card" data-search="phone mobile electronics">
+   <div class="emoji">📱</div><h3>Smart Phones</h3>
+   <p data-i="phoneDesc">විවිධ රටවල දුරකථන මිල සසඳන්න.</p>
+   <div class="actions"><button class="secondary" onclick="saveItem('Smart Phones')" data-i="save">♡ Save</button></div>
+  </article>
+  <article class="card" data-search="laptop computer electronics">
+   <div class="emoji">💻</div><h3>Laptops</h3>
+   <p data-i="laptopDesc">Laptop සහ පරිගණක සොයන්න.</p>
+   <div class="actions"><button class="secondary" onclick="saveItem('Laptops')" data-i="save">♡ Save</button></div>
+  </article>
+  <article class="card" data-search="fashion clothes shoes">
+   <div class="emoji">👟</div><h3>Fashion</h3>
+   <p data-i="fashionDesc">ඇඳුම්, සපත්තු සහ විලාසිතා.</p>
+   <div class="actions"><button class="secondary" onclick="saveItem('Fashion')" data-i="save">♡ Save</button></div>
+  </article>
+ </div>
+</section>
+
+<section id="parts">
+ <h2 data-i="partsTitle">🔧 Auto Parts Marketplace</h2>
+ <div class="grid" id="partCards">
+  <article class="card" data-search="car suv vehicle parts">
+   <div class="emoji">🚗</div><h3>Cars / SUVs</h3><p data-i="carDesc">කාර් සහ SUV අමතර කොටස්.</p>
+   <button class="secondary" onclick="choosePart('Cars / SUVs')" data-i="find">කොටස් සොයන්න</button>
+  </article>
+  <article class="card" data-search="van pickup vehicle parts">
+   <div class="emoji">🚐</div><h3>Vans / Pickups</h3><p data-i="vanDesc">වෑන් සහ පිකප් කොටස්.</p>
+   <button class="secondary" onclick="choosePart('Vans / Pickups')" data-i="find">කොටස් සොයන්න</button>
+  </article>
+  <article class="card" data-search="motorcycle bike parts">
+   <div class="emoji">🏍️</div><h3>Motorcycles</h3><p data-i="bikeDesc">මෝටර් සයිකල් අමතර කොටස්.</p>
+   <button class="secondary" onclick="choosePart('Motorcycles')" data-i="find">කොටස් සොයන්න</button>
+  </article>
+  <article class="card" data-search="three wheeler tuk tuk parts">
+   <div class="emoji">🛺</div><h3>Three-wheelers</h3><p data-i="threeDesc">ත්‍රීවීල් අමතර කොටස්.</p>
+   <button class="secondary" onclick="choosePart('Three-wheelers')" data-i="find">කොටස් සොයන්න</button>
+  </article>
+  <article class="card" data-search="truck lorry heavy vehicle parts">
+   <div class="emoji">🚚</div><h3>Trucks / Lorries</h3><p data-i="truckDesc">ලොරි සහ බර වාහන කොටස්.</p>
+   <button class="secondary" onclick="choosePart('Trucks / Lorries')" data-i="find">කොටස් සොයන්න</button>
+  </article>
+  <article class="card" data-search="bus heavy vehicle parts">
+   <div class="emoji">🚌</div><h3>Buses</h3><p data-i="busDesc">බස් රථ අමතර කොටස්.</p>
+   <button class="secondary" onclick="choosePart('Buses')" data-i="find">කොටස් සොයන්න</button>
+  </article>
+ </div>
+</section>
+
+<section id="request">
+ <h2 data-i="requestTitle">🔍 Find My Spare Part</h2>
+ <div class="panel">
+  <p data-i="requestInfo">ඔබට සොයාගන්න අමාරු අමතර කොටසක් තිබේද? විස්තර ඇතුළත් කරන්න.</p>
+  <form onsubmit="sendRequest(event)">
+   <input id="vehicle" placeholder="වාහන වර්ගය / මාදිලිය" required>
+   <input id="year" placeholder="නිෂ්පාදිත වර්ෂය">
+   <input id="partNumber" placeholder="Part Number / OEM Number">
+   <input id="partName" placeholder="අවශ්‍ය කොටසේ නම" required>
+   <select id="condition">
+    <option value="Any">Any condition</option>
+    <option value="Genuine">Genuine</option>
+    <option value="Aftermarket">Aftermarket</option>
+    <option value="Used">Used / Reconditioned</option>
+   </select>
+   <textarea id="extra" rows="3" placeholder="අමතර විස්තර"></textarea>
+   <button type="submit" data-i="send">ඉල්ලීම සකස් කරන්න</button>
+  </form>
+  <p class="small" data-i="demoNote">Demo: මෙම පෝරමය දැනට ඉල්ලීම සුරකින්නේ හෝ යවන්නේ නැත. Database එක සම්බන්ධ කළ පසු එය සක්‍රිය වේ.</p>
+ </div>
+</section>
+
+<section id="wishlist">
+ <h2 data-i="wishlistTitle">♡ My Wishlist</h2>
+ <div class="panel" id="savedItems" data-i="empty">ඔබ Save කළ භාණ්ඩ මෙතැන පෙන්වයි.</div>
+</section>
+</main>
+
+<footer>
+ <strong>LANKA GLOBAL DEALS</strong>
+ <p>SHOP SMART. SAVE MORE.</p>
+ <p>Global Shopping • Auto Parts • Better Deals</p>
+</footer>
+
+<script>
+const translations={
+si:{home:"මුල් පිටුව",shopping:"Global Shopping",parts:"Auto Parts",request:"කොටසක් සොයන්න",wishlist:"Wishlist",welcome:"ලෝකයේ හොඳම ගනුදෙනු එකම තැනකින්!",tagline:"SHOP SMART. SAVE MORE. ලොව පුරා භාණ්ඩ සහ වාහන අමතර කොටස් සොයන්න.",search:"සොයන්න",shoppingTitle:"🌍 Global Shopping",phoneDesc:"විවිධ රටවල දුරකථන මිල සසඳන්න.",laptopDesc:"Laptop සහ පරිගණක සොයන්න.",fashionDesc:"ඇඳුම්, සපත්තු සහ විලාසිතා.",save:"♡ Save",partsTitle:"🔧 Auto Parts Marketplace",carDesc:"කාර් සහ SUV අමතර කොටස්.",vanDesc:"වෑන් සහ පිකප් කොටස්.",bikeDesc:"මෝටර් සයිකල් අමතර කොටස්.",threeDesc:"ත්‍රීවීල් අමතර කොටස්.",truckDesc:"ලොරි සහ බර වාහන කොටස්.",busDesc:"බස් රථ අමතර කොටස්.",find:"කොටස් සොයන්න",requestTitle:"🔍 Find My Spare Part",requestInfo:"ඔබට සොයාගන්න අමාරු අමතර කොටසක් තිබේද? විස්තර ඇතුළත් කරන්න.",send:"ඉල්ලීම සකස් කරන්න",demoNote:"Demo: මෙම පෝරමය දැනට ඉල්ලීම සුරකින්නේ හෝ යවන්නේ නැත. Database එක සම්බන්ධ කළ පසු එය සක්‍රිය වේ.",wishlistTitle:"♡ My Wishlist",empty:"ඔබ Save කළ භාණ්ඩ මෙතැන පෙන්වයි."},
+en:{home:"Home",shopping:"Global Shopping",parts:"Auto Parts",request:"Find a Part",wishlist:"Wishlist",welcome:"The World's Best Deals in One Place!",tagline:"SHOP SMART. SAVE MORE. Discover products and vehicle parts from around the world.",search:"Search",shoppingTitle:"🌍 Global Shopping",phoneDesc:"Compare phone prices from different countries.",laptopDesc:"Explore laptops and computers.",fashionDesc:"Clothing, shoes and fashion.",save:"♡ Save",partsTitle:"🔧 Auto Parts Marketplace",carDesc:"Car and SUV spare parts.",vanDesc:"Van and pickup parts.",bikeDesc:"Motorcycle spare parts.",threeDesc:"Three-wheeler spare parts.",truckDesc:"Truck and heavy vehicle parts.",busDesc:"Bus spare parts.",find:"Find Parts",requestTitle:"🔍 Find My Spare Part",requestInfo:"Looking for a hard-to-find part? Enter its details.",send:"Prepare Request",demoNote:"Demo: This form does not save or send requests yet. It will work after database integration.",wishlistTitle:"♡ My Wishlist",empty:"Your saved items will appear here."},
+ta:{home:"முகப்பு",shopping:"உலகளாவிய ஷாப்பிங்",parts:"வாகன உதிரிப்பாகங்கள்",request:"உதிரிப்பாகம் தேடுங்கள்",wishlist:"விருப்பப்பட்டியல்",welcome:"உலகின் சிறந்த சலுகைகள் ஒரே இடத்தில்!",tagline:"சிக்கனமாக வாங்குங்கள். அதிகம் சேமியுங்கள்.",search:"தேடுங்கள்",shoppingTitle:"🌍 உலகளாவிய ஷாப்பிங்",phoneDesc:"வெவ்வேறு நாடுகளின் தொலைபேசி விலைகளை ஒப்பிடுங்கள்.",laptopDesc:"மடிக்கணினிகள் மற்றும் கணினிகள்.",fashionDesc:"ஆடைகள் மற்றும் காலணிகள்.",save:"♡ சேமி",partsTitle:"🔧 வாகன உதிரிப்பாகங்கள்",carDesc:"கார் மற்றும் SUV பாகங்கள்.",vanDesc:"வேன் மற்றும் பிக்கப் பாகங்கள்.",bikeDesc:"மோட்டார் சைக்கிள் பாகங்கள்.",threeDesc:"முச்சக்கர வண்டி பாகங்கள்.",truckDesc:"லாரி மற்றும் கனரக வாகன பாகங்கள்.",busDesc:"பேருந்து உதிரிப்பாகங்கள்.",find:"பாகங்களைத் தேடுங்கள்",requestTitle:"🔍 எனது உதிரிப்பாகத்தைத் தேடுங்கள்",requestInfo:"கிடைக்க கடினமான பாகமா? விவரங்களை உள்ளிடுங்கள்.",send:"கோரிக்கையைத் தயாரிக்கவும்",demoNote:"Demo: தரவுத்தளம் இணைக்கப்படும் வரை இந்தப் படிவம் கோரிக்கையைச் சேமிக்காது.",wishlistTitle:"♡ விருப்பப்பட்டியல்",empty:"சேமித்த பொருட்கள் இங்கே தோன்றும்."},
+ar:{home:"الرئيسية",shopping:"التسوق العالمي",parts:"قطع غيار السيارات",request:"ابحث عن قطعة",wishlist:"المفضلة",welcome:"أفضل العروض العالمية في مكان واحد!",tagline:"تسوق بذكاء. وفر أكثر. اكتشف المنتجات وقطع الغيار من جميع أنحاء العالم.",search:"بحث",shoppingTitle:"🌍 التسوق العالمي",phoneDesc:"قارن أسعار الهواتف من مختلف البلدان.",laptopDesc:"اكتشف أجهزة الكمبيوتر المحمولة.",fashionDesc:"الملابس والأحذية والأزياء.",save:"♡ حفظ",partsTitle:"🔧 سوق قطع الغيار",carDesc:"قطع غيار السيارات وSUV.",vanDesc:"قطع غيار الشاحنات الصغيرة.",bikeDesc:"قطع غيار الدراجات النارية.",threeDesc:"قطع غيار المركبات ثلاثية العجلات.",truckDesc:"قطع غيار الشاحنات والمركبات الثقيلة.",busDesc:"قطع غيار الحافلات.",find:"ابحث عن قطع",requestTitle:"🔍 ابحث عن قطعة غيار",requestInfo:"هل تبحث عن قطعة يصعب العثور عليها؟ أدخل التفاصيل.",send:"إعداد الطلب",demoNote:"نسخة تجريبية: لا يتم حفظ الطلبات أو إرسالها حتى ربط قاعدة البيانات.",wishlistTitle:"♡ المفضلة",empty:"ستظهر العناصر المحفوظة هنا."}
+};
+function setLanguage(lang){
+ const t=translations[lang]||translations.si;
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-i]").forEach(el=>{let k=el.dataset.i;if(t[k])el.textContent=t[k]});
+}
+function searchItems(){
+ const q=document.getElementById("searchBox").value.toLowerCase().trim();
+ document.querySelectorAll("#products .card,#partCards .card").forEach(card=>{
+ card.style.display=card.dataset.search.includes(q)?"block":"none";
+ });
+}
+function saveItem(name){
+ let box=document.getElementById("savedItems");
+ if(box.textContent.includes(name))return;
+ if(box.dataset.empty==="yes"){box.textContent="";box.dataset.empty="no";}
+ box.textContent+=(box.textContent?" • ":"")+name;
+}
+function choosePart(type){
+ document.getElementById("vehicle").value=type;
+ document.getElementById("request").scrollIntoView({behavior:"smooth"});
+}
+function sendRequest(e){
+ e.preventDefault();
+ const details={
+ vehicle:document.getElementById("vehicle").value,
+ year:document.getElementById("year").value,
+ partNumber:document.getElementById("partNumber").value,
+ partName:document.getElementById("partName").value,
+ condition:document.getElementById("condition").value,
+ extra:document.getElementById("extra").value
+ };
+ alert("Demo request prepared:\n"+JSON.stringify(details,null,2)+"\n\nNot sent. Database connection is required.");
+}
+document.getElementById("savedItems").dataset.empty="yes";
+</script>
+</body>
+</html>
