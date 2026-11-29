@@ -23,6 +23,68 @@ nav a{color:var(--navy);text-decoration:none;font-weight:bold}
 .search{display:flex;gap:8px;margin-top:20px}
 .search input{flex:1;min-width:0;padding:13px;border:0;border-radius:8px}
 button{border:0;border-radius:8px;padding:12px 16px;background:var(--green);color:white;font-weight:bold;cursor:pointer}
+<section id="smart-finder">
+ <h2>🚘 Smart Auto Parts Finder</h2>
+ <div class="panel">
+  <p>ඔබගේ වාහනයට ගැළපෙන අමතර කොටස් සොයන්න.</p>
+
+  <form onsubmit="findAutoPart(event)">
+   <label>Vehicle Type</label>
+   <select id="vehicleType" required>
+    <option value="">Select Vehicle</option>
+    <option>Car / SUV</option>
+    <option>Van / Pickup</option>
+    <option>Motorcycle</option>
+    <option>Three-wheeler</option>
+    <option>Truck / Lorry</option>
+    <option>Bus</option>
+   </select>
+
+   <label>Vehicle Brand</label>
+   <select id="vehicleBrand" required>
+    <option value="">Select Brand</option>
+    <option>Toyota</option>
+    <option>Honda</option>
+    <option>Nissan</option>
+    <option>Suzuki</option>
+    <option>Mitsubishi</option>
+    <option>Isuzu</option>
+    <option>BMW</option>
+    <option>Mercedes-Benz</option>
+    <option>Other</option>
+   </select>
+
+   <label>Vehicle Model</label>
+   <input id="vehicleModel" placeholder="Example: Aqua, Prius, Vitz" required>
+
+   <label>Manufacturing Year</label>
+   <input id="vehicleYear" type="number" min="1950" max="2035" placeholder="Example: 2018">
+
+   <label>Engine Code / Chassis Number</label>
+   <input id="engineCode" placeholder="Enter if available">
+
+   <label>Part Number / OEM Number</label>
+   <input id="oemNumber" placeholder="Enter part number if available">
+
+   <label>Part Name</label>
+   <input id="wantedPart" placeholder="Example: ABS Pump, Headlight" required>
+
+   <label>Part Condition</label>
+   <select id="partCondition">
+    <option>Any Condition</option>
+    <option>Genuine</option>
+    <option>Aftermarket</option>
+    <option>Reconditioned</option>
+    <option>Used</option>
+   </select>
+
+   <button type="submit">🔍 Find My Spare Part</button>
+  </form>
+  <p class="small">Prototype: මෙම සෙවුම දැනට තොරතුරු පමණක් සකස් කරයි. සැබෑ කොටස් සොයාදීමට database සහ supplier සම්බන්ධතාව අවශ්‍යයි.</p>
+  <div id="finderResult"></div>
+ </div>
+</section>
+
 main{max-width:1100px;margin:auto;padding:0 16px 40px}
 h2{color:var(--navy);margin-top:30px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
@@ -197,6 +259,50 @@ function sendRequest(e){
  alert("Demo request prepared:\n"+JSON.stringify(details,null,2)+"\n\nNot sent. Database connection is required.");
 }
 document.getElementById("savedItems").dataset.empty="yes";
+function findAutoPart(event) {
+  event.preventDefault();
+
+  const details = {
+    vehicleType: document.getElementById("vehicleType").value,
+    brand: document.getElementById("vehicleBrand").value,
+    model: document.getElementById("vehicleModel").value,
+    year: document.getElementById("vehicleYear").value,
+    engineCode: document.getElementById("engineCode").value,
+    partNumber: document.getElementById("oemNumber").value,
+    partName: document.getElementById("wantedPart").value,
+    condition: document.getElementById("partCondition").value
+  };
+
+  const result = document.getElementById("finderResult");
+
+  result.innerHTML = `
+    <div class="card" style="margin-top:15px">
+      <h3>🔍 Your Spare Part Search</h3>
+      <p><b>Vehicle:</b> ${escapeHTML(details.vehicleType)}</p>
+      <p><b>Brand:</b> ${escapeHTML(details.brand)}</p>
+      <p><b>Model:</b> ${escapeHTML(details.model)}</p>
+      <p><b>Year:</b> ${escapeHTML(details.year || "Not provided")}</p>
+      <p><b>Engine / Chassis:</b> ${escapeHTML(details.engineCode || "Not provided")}</p>
+      <p><b>Part Number:</b> ${escapeHTML(details.partNumber || "Not provided")}</p>
+      <p><b>Required Part:</b> ${escapeHTML(details.partName)}</p>
+      <p><b>Condition:</b> ${escapeHTML(details.condition)}</p>
+      <p>ඔබගේ සෙවුම් විස්තර සකස් කර ඇත. සැබෑ කොටස් සොයාගැනීමට Supplier Database එක සම්බන්ධ කළ යුතුයි.</p>
+    </div>
+  `;
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char];
+  });
+}
+
 </script>
 </body>
 </html>
