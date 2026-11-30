@@ -242,6 +242,11 @@ padding:28px;
 <input id="wantedPart" placeholder="Example: ABS Pump, Headlight" required>
 </label>
 
+<label>Upload Spare Part Photo
+<input type="file" id="partPhoto" accept="image/*" onchange="previewPartPhoto(event)">
+</label>
+<div id="photoPreview"></div>
+
 <label>Part Condition
 <select id="partCondition">
 <option>Any Condition</option>
@@ -324,6 +329,32 @@ alert("தமிழ் மொழி வசதி விரைவில் கி
 alert("ستتوفر اللغة العربية قريباً.");
 }
 }
+
+function previewPartPhoto(event) {
+  const file = event.target.files[0];
+  const preview = document.getElementById("photoPreview");
+
+  if (!file) {
+    preview.innerHTML = "";
+    return;
+  }
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please select an image.");
+    event.target.value = "";
+    return;
+  }
+
+  const imageURL = URL.createObjectURL(file);
+
+  preview.innerHTML = `
+    <p><b>Selected Spare Part Photo:</b></p>
+    <img src="${imageURL}"
+         alt="Spare part preview"
+         style="max-width:100%;max-height:250px;border-radius:10px;">
+  `;
+}
+
 </script>
 </body>
 </html>
