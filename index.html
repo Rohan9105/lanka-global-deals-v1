@@ -1,39 +1,43 @@
 <!doctype html>
 <html lang="si">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10243a">
 <title>Lanka Global Deals | Shop Smart. Save More.</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--navy:#10243a;--blue:#1769e0;--green:#13966a;--ink:#172337;--muted:#69788c;--line:#e5ebf2;--bg:#f4f7fb;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Sinhala",sans-serif}
-a{color:inherit;text-decoration:none}button,input,select{font:inherit}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Sinhala",sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
 .top{background:var(--navy);color:#e8f1fc;text-align:center;padding:8px 12px;font-size:12px}
 header{background:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
-.nav{max-width:1180px;margin:auto;padding:13px 18px;display:flex;align-items:center;gap:18px}
-.logo{display:flex;align-items:center;gap:9px;min-width:215px}.logo svg{width:43px;height:43px}.logo strong{display:block;color:var(--navy);font-size:17px;line-height:1.1}.logo small{display:block;color:var(--green);font-size:9px;font-weight:800;letter-spacing:1px;margin-top:4px}
-.search{display:flex;flex:1;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#f9fbfd}.search input{flex:1;min-width:0;padding:12px;border:0;outline:0;background:transparent}.search button,.btn{border:0;background:var(--blue);color:#fff;padding:11px 17px;font-weight:750;cursor:pointer;border-radius:9px}
-.navright{display:flex;align-items:center;gap:9px}.currency{border:1px solid var(--line);background:#fff;padding:9px;border-radius:9px;color:var(--navy)}
+.nav{max-width:1180px;margin:auto;padding:13px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;min-width:210px}.logo strong{display:block;color:var(--navy);font-size:17px;line-height:1.1}.logo small{display:block;color:var(--green);font-size:9px;font-weight:800;letter-spacing:1px;margin-top:4px}
+.search{display:flex;flex:1;min-width:220px;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#f9fbfd}.search input{flex:1;min-width:0;padding:12px;border:0;outline:0;background:transparent}.search button,.btn,button{border:0;background:var(--blue);color:#fff;padding:11px 16px;font-weight:750;cursor:pointer;border-radius:9px}
+.navright{display:flex;align-items:center;gap:8px}.currency{border:1px solid var(--line);background:#fff;padding:9px;border-radius:9px;color:var(--navy)}
+.navlink{background:#eef4fc;color:#174e85;padding:9px 12px;font-size:13px}
 .hero{background:linear-gradient(115deg,#10243a,#174e85 70%,#1769e0);color:white;padding:38px 18px}.hero-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center}
-.eyebrow{color:#8ee2bd;font-size:12px;font-weight:800;letter-spacing:1.3px}.hero h1{font-size:clamp(28px,4.6vw,48px);line-height:1.16;margin:10px 0 13px}.hero p{color:#d6e5f5;max-width:590px;line-height:1.7;margin:0 0 20px}.hero .search{max-width:620px;background:#fff}.hero-art{background:#ffffff12;border:1px solid #ffffff30;border-radius:22px;padding:22px;text-align:center}.globe{font-size:78px}.country-row{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:12px}.country-row span{background:#ffffff1b;border:1px solid #ffffff2b;border-radius:20px;padding:7px 10px;font-size:12px}
-main{max-width:1180px;margin:26px auto;padding:0 18px}.section{margin:25px 0}.head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}.head h2{font-size:21px;margin:0}.muted{color:var(--muted);font-size:12px}
+.eyebrow{color:#8ee2bd;font-size:12px;font-weight:800;letter-spacing:1.3px}.hero h1{font-size:clamp(28px,4.6vw,48px);line-height:1.16;margin:10px 0 13px}.hero p{color:#d6e5f5;max-width:590px;line-height:1.7;margin:0 0 20px}.hero-art{background:#ffffff12;border:1px solid #ffffff30;border-radius:22px;padding:22px;text-align:center}.globe{font-size:78px}.country-row{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:12px}.country-row span{background:#ffffff1b;border:1px solid #ffffff2b;border-radius:20px;padding:7px 10px;font-size:12px}
+main{max-width:1180px;margin:26px auto;padding:0 18px}.section{margin:25px 0;scroll-margin-top:100px}.head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}.head h2{font-size:21px;margin:0}.muted{color:var(--muted);font-size:12px}
 .categories{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.cat{background:white;border:1px solid var(--line);border-radius:13px;padding:14px 8px;text-align:center;cursor:pointer}.cat b{display:block;font-size:25px;margin-bottom:5px}.cat span{font-size:12px;font-weight:700}
 .toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:13px}.toolbar select{border:1px solid var(--line);background:#fff;padding:9px 11px;border-radius:9px;color:var(--ink)}
 .products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.product{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;display:flex;flex-direction:column}.visual{height:142px;background:linear-gradient(140deg,#edf3fa,#f9fbfd);display:grid;place-items:center;font-size:54px;position:relative}.deal{position:absolute;left:10px;top:10px;background:#e5f8ef;color:#08764e;border-radius:20px;padding:5px 8px;font-size:10px;font-weight:800}.pbody{padding:13px;display:flex;flex-direction:column;flex:1}.pbody .catname{font-size:10px;color:var(--green);font-weight:800;text-transform:uppercase}.pbody h3{font-size:14px;margin:6px 0 9px;min-height:38px}.price{font-size:19px;font-weight:850;color:var(--navy)}.small{font-size:11px;color:var(--muted);margin:4px 0 12px}.pactions{display:flex;gap:7px;margin-top:auto}.pactions button{flex:1;padding:9px 7px;font-size:12px}.outline{background:#eef4fc;color:#174e85}
-.comparebox{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;overflow:auto}.comparebox h3{margin:0 0 4px}.table{border-collapse:collapse;width:100%;min-width:570px;margin-top:12px;font-size:13px}.table th,.table td{text-align:left;border-bottom:1px solid var(--line);padding:11px}.table th{background:#f5f8fc;color:#53647a}.best{color:var(--green);font-weight:850}
+.comparebox,.formbox{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;overflow:auto}.comparebox h3{margin:0 0 4px}.table{border-collapse:collapse;width:100%;min-width:570px;margin-top:12px;font-size:13px}.table th,.table td{text-align:left;border-bottom:1px solid var(--line);padding:11px}.table th{background:#f5f8fc;color:#53647a}.best{color:var(--green);font-weight:850}
 .how{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{background:white;border:1px solid var(--line);border-radius:13px;padding:15px}.step b{display:block;font-size:22px;margin-bottom:7px}.step strong{font-size:13px}.step p{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:0}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;font-size:13px;font-weight:700;margin:9px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #d5deea;border-radius:9px;background:#fff;color:var(--ink)}textarea{min-height:80px}.formactions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.status{margin-top:12px;padding:11px;border-radius:9px;background:#eef5ff;white-space:pre-wrap;font-size:13px}.status:empty{display:none}.preview{max-width:160px;max-height:130px;border-radius:9px;margin-top:8px}
 footer{background:var(--navy);color:#d9e5f2;margin-top:40px;padding:28px 18px}.foot{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{color:white}.disclosure{font-size:11px;color:#adbed1;max-width:700px;line-height:1.6}
-.modalbg{display:none;position:fixed;inset:0;background:#061526aa;z-index:10;padding:18px;align-items:center;justify-content:center}.modal{background:white;border-radius:17px;max-width:650px;width:100%;max-height:85vh;overflow:auto;padding:20px}.modalhead{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:#edf2f8;border-radius:8px;padding:7px 11px;cursor:pointer}.empty{display:none;background:white;border-radius:12px;padding:24px;text-align:center;color:var(--muted)}
-@media(max-width:850px){.nav{flex-wrap:wrap}.logo{min-width:180px}.nav .search{order:3;flex-basis:100%}.hero-inner{grid-template-columns:1fr}.hero-art{display:none}.products{grid-template-columns:repeat(3,1fr)}.categories{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:560px){.nav{gap:10px;padding:10px 13px}.logo strong{font-size:15px}.logo svg{width:37px}.navright{margin-left:auto}.currency{font-size:12px}.hero{padding:28px 14px}.hero h1{font-size:30px}.hero p{font-size:13px}.hero .search input{padding:10px;font-size:13px}.hero .search button{padding:10px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.visual{height:112px;font-size:43px}.pbody{padding:10px}.pbody h3{font-size:12px}.price{font-size:16px}.pactions{flex-direction:column}.categories{gap:7px}.cat{padding:10px 5px}.cat span{font-size:10px}.how{grid-template-columns:repeat(2,1fr)}main{padding:0 13px}.head h2{font-size:18px}}
-</style></head>
+.modalbg{display:none;position:fixed;inset:0;background:#061526aa;z-index:10;padding:18px;align-items:center;justify-content:center}.modal{background:white;border-radius:17px;max-width:650px;width:100%;max-height:85vh;overflow:auto;padding:20px}.modalhead{display:flex;justify-content:space-between;align-items:center}.close{background:#edf2f8;color:#17324e}.empty{display:none;background:white;border-radius:12px;padding:24px;text-align:center;color:var(--muted)}
+@media(max-width:850px){.hero-inner{grid-template-columns:1fr}.hero-art{display:none}.products{grid-template-columns:repeat(3,1fr)}.categories{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.nav{gap:8px;padding:10px 13px}.logo{min-width:0}.logo strong{font-size:15px}.navright{margin-left:auto}.currency{font-size:12px}.hero{padding:28px 14px}.hero h1{font-size:30px}.hero p{font-size:13px}.hero .search input{padding:10px;font-size:13px}.hero .search button{padding:10px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.visual{height:112px;font-size:43px}.pbody{padding:10px}.pbody h3{font-size:12px}.price{font-size:16px}.pactions{flex-direction:column}.categories{gap:7px}.cat{padding:10px 5px}.cat span{font-size:10px}.how{grid-template-columns:repeat(2,1fr)}main{padding:0 13px}.head h2{font-size:18px}.formgrid{grid-template-columns:1fr}}
+</style>
+</head>
 <body>
 <div class="top">🌏 රටවල් 4ක මිල සසඳන්න · මිලදී ගැනීමට පෙර හොඳම Deal එක සොයාගන්න</div>
 <header><div class="nav">
-<a class="logo" href="#">
-<svg viewBox="0 0 64 64" role="img" aria-label="Lanka Global Deals logo"><circle cx="32" cy="32" r="29" fill="#1769e0"/><path d="M8 32h48M32 4c10 9 14 18 14 28S42 51 32 60M32 4C22 13 18 22 18 32s4 19 14 28M12 19h40M12 45h40" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round"/><path d="M43 43l13 13M45 31l10 10" stroke="#8ee2bd" stroke-width="5" stroke-linecap="round"/><circle cx="43" cy="31" r="8" fill="#13966a" stroke="white" stroke-width="2"/></svg>
-<span><strong>Lanka Global Deals</strong><small>SHOP SMART. SAVE MORE.</small></span></a>
+<a class="logo" href="#"><span style="font-size:34px">🌍</span><span><strong>Lanka Global Deals</strong><small>SHOP SMART. SAVE MORE.</small></span></a>
 <div class="search"><input id="search" placeholder="භාණ්ඩයක් සොයන්න…"><button onclick="applyFilters()">Search</button></div>
-<div class="navright"><select class="currency" aria-label="Currency"><option>LKR රු.</option><option>USD $</option><option>AED د.إ</option></select></div>
+<div class="navright"><select class="currency" aria-label="Currency"><option>LKR රු.</option><option>USD $</option><option>AED د.إ</option></select><button class="navlink" onclick="document.getElementById('auto-parts').scrollIntoView({behavior:'smooth'})">🚘 Auto Parts</button></div>
 </div></header>
 <section class="hero"><div class="hero-inner"><div><div class="eyebrow">THE WORLD OF SHOPPING, ONE PLACE</div><h1>ලෝකයේ මිල සසඳලා,<br>හොඳම Deal එක තෝරන්න.</h1><p>China, UAE, India සහ Sri Lanka වෙළඳසැල්වල භාණ්ඩ මිල එකම තැනකින් සසඳන්න. මිලදී ගැනීම සිදු කරන්නේ වෙළෙන්දාගේ නිල වෙබ් අඩවියෙන්.</p><div class="search"><input id="heroSearch" placeholder="උදා: earbuds, smart watch, shoes"><button onclick="document.getElementById('search').value=document.getElementById('heroSearch').value;applyFilters()">භාණ්ඩ සොයන්න</button></div></div><div class="hero-art"><div class="globe">🌍</div><b>One Search. Four Markets.</b><div class="country-row"><span>🇨🇳 China</span><span>🇦🇪 UAE</span><span>🇮🇳 India</span><span>🇱🇰 Sri Lanka</span></div></div></div></section>
 <main>
@@ -44,6 +48,26 @@ footer{background:var(--navy);color:#d9e5f2;margin-top:40px;padding:28px 18px}.f
 <div class="toolbar"><select id="country" onchange="applyFilters()"><option value="all">සියලු රටවල්</option><option value="China">China</option><option value="UAE">UAE</option><option value="India">India</option><option value="Sri Lanka">Sri Lanka</option></select><select id="sort" onchange="applyFilters()"><option value="popular">ජනප්‍රියම</option><option value="low">අඩුම උදාහරණ මිල</option><option value="high">වැඩිම උදාහරණ මිල</option></select><button class="outline" onclick="resetFilters()">සියල්ල පෙන්වන්න</button></div>
 <div class="products" id="products"></div><div class="empty" id="empty">ඔබ සෙවූ භාණ්ඩය හමු වුණේ නැහැ.</div></section>
 <section class="section"><div class="head"><h2>🌐 රටවල් අතර මිල සසඳන්න</h2><span class="muted">භාණ්ඩයක් තෝරා Compare කරන්න</span></div><div class="comparebox"><h3 id="compareTitle">Wireless Earbuds</h3><div class="muted">උදාහරණ මිල සහ ඇස්තමේන්තු අමතර වියදම්</div><div id="comparison"></div></div></section>
+<section class="section" id="auto-parts"><div class="head"><h2>🚘 Auto Parts Marketplace</h2><span class="muted">අමාරුවෙන් සොයාගන්නා අමතර කොටස් සඳහා</span></div>
+<div class="formbox"><h3>Smart Auto Parts Finder</h3><p class="muted">ඔබගේ වාහනයට ගැළපෙන අමතර කොටසක් සොයන්න. විස්තර පුරවා ඉල්ලීම යවන්න.</p>
+<form id="partForm">
+<div class="formgrid">
+<div><label>Vehicle Type *</label><select id="vehicleType" required><option value="">තෝරන්න</option><option>Car / SUV</option><option>Van / Pickup</option><option>Motorcycle</option><option>Three-wheeler</option><option>Truck / Lorry</option><option>Bus</option></select></div>
+<div><label>Vehicle Brand *</label><input id="vehicleBrand" required placeholder="Toyota, Honda, Nissan..."></div>
+<div><label>Vehicle Model *</label><input id="vehicleModel" required placeholder="උදා: Prius, Aqua"></div>
+<div><label>Manufacturing Year</label><input id="vehicleYear" type="number" min="1950" max="2100" placeholder="උදා: 2015"></div>
+<div><label>Engine Code</label><input id="engineCode"></div>
+<div><label>Chassis Number</label><input id="chassisNumber"></div>
+<div><label>Part Number / OEM</label><input id="partNumber"></div>
+<div><label>Part Name *</label><input id="partName" required placeholder="උදා: Headlight, Brake Pad"></div>
+<div><label>Condition</label><select id="partCondition"><option>Any condition</option><option>Genuine</option><option>Aftermarket</option><option>Used / Reconditioned</option></select></div>
+<div><label>Your Name</label><input id="customerName" placeholder="ඔබගේ නම"></div>
+<div><label>Phone / WhatsApp *</label><input id="customerPhone" required placeholder="+94... / +971..."></div>
+<div><label>Part Photo (optional, JPG/PNG/WEBP, max 5MB)</label><input id="partPhoto" type="file" accept="image/jpeg,image/png,image/webp"></div>
+</div><div id="photoPreview"></div>
+<div class="formactions"><button type="submit">ඉල්ලීම යවන්න</button><button type="reset" class="outline" onclick="clearPreview()">Clear</button></div>
+<div id="partStatus" class="status" role="status"></div>
+</form></div></section>
 <section class="section"><div class="head"><h2>භාවිතා කරන ආකාරය</h2></div><div class="how"><div class="step"><b>🔎</b><strong>1. සොයන්න</strong><p>ඔබට අවශ්‍ය භාණ්ඩය සොයන්න.</p></div><div class="step"><b>🌍</b><strong>2. සසඳන්න</strong><p>රටවල් සහ වෙළඳසැල් අතර මිල බලන්න.</p></div><div class="step"><b>🧮</b><strong>3. අවසන් වියදම බලන්න</strong><p>Shipping සහ බදු ඇස්තමේන්තු සලකා බලන්න.</p></div><div class="step"><b>🛍️</b><strong>4. වෙළෙන්දාගෙන් මිලදී ගන්න</strong><p>නිල වෙළඳසැලට ගොස් මිලදී ගැනීම අවසන් කරන්න.</p></div></div></section>
 <section class="section"><div class="comparebox"><b>වැදගත් දැනුම්දීම</b><p class="muted" style="line-height:1.7;margin-bottom:0">මෙය ආරම්භක Prototype එකකි. මෙහි මිල ගණන්, Shipping සහ බදු අගයන් පරීක්ෂණය සඳහා සකස් කළ Demo දත්ත වේ. ඒවා සජීවී වෙළඳ මිල හෝ Customs quote නොවේ. සැබෑ මිල පෙන්වීමට නිල retailer API / product feed / affiliate approval, විනිමය අනුපාත සේවාව සහ ගමනාන්තයට අදාළ shipping/tax දත්ත සම්බන්ධ කළ යුතුය.</p></div></section>
 </main>
@@ -67,8 +91,29 @@ function render(list){const el=document.getElementById('products');el.innerHTML=
 function applyFilters(){let q=document.getElementById('search').value.toLowerCase(),c=document.getElementById('country').value,s=document.getElementById('sort').value;let list=rows.filter(p=>(p.name+' '+p.cat).toLowerCase().includes(q)&&(activeCat==='all'||p.cat===activeCat)&&(c==='all'||p.prices.some(r=>r[0]===c)));if(s==='low')list.sort((a,b)=>num(best(a)[5])-num(best(b)[5]));if(s==='high')list.sort((a,b)=>num(best(b)[5])-num(best(a)[5]));render(list)}
 function chooseCat(c){activeCat=c;applyFilters();document.querySelector('.products').scrollIntoView({behavior:'smooth',block:'start'})}
 function resetFilters(){activeCat='all';document.getElementById('search').value='';document.getElementById('country').value='all';document.getElementById('sort').value='popular';applyFilters()}
-function showCompare(i){const p=rows[i];document.getElementById('compareTitle').textContent=p.name;let sorted=[...p.prices].sort((a,b)=>num(a[5])-num(b[5]));document.getElementById('comparison').innerHTML=`<table class="table"><thead><tr><th>රට</th><th>වෙළඳසැල</th><th>භාණ්ඩ මිල</th><th>අමතර වියදම්</th><th>මුළු මිල</th></tr></thead><tbody>${sorted.map((r,j)=>`<tr><td>${r[1]} ${r[0]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td class="${j===0?'best':''}">${r[5]} ${j===0?'✓':''}</td></tr>`).join('')}</tbody></table>`;document.querySelector('.comparebox').scrollIntoView({behavior:'smooth',block:'center'})}
+function showCompare(i){const p=rows[i];document.getElementById('compareTitle').textContent=p.name;let sorted=[...p.prices].sort((a,b)=>num(a[5])-num(b[5]));document.getElementById('comparison').innerHTML=`<table class="table"><thead><tr><th>රට</th><th>වෙළඳසැල</th><th>භාණ්ඩ මිල</th><th>අමතර වියදම්</th><th>මුළු මිල</th></tr></thead><tbody>${sorted.map((r,j)=>`<tr><td>${r[1]} ${r[0]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td class="${j===0?'best':''}">${r[5]} ${j===0?'✓':''}</td></tr>`).join('')}</tbody></table>`}
 function details(i){let p=rows[i];document.getElementById('modalTitle').textContent=p.name;document.getElementById('modalBody').innerHTML=`<p class="muted">කාණ්ඩය: ${p.cat} · මෙහි මිල ගණන් සියල්ල Demo දත්ත වේ.</p><p>රටවල් අතර මිල සසඳා හොඳම තේරීම හඳුනාගන්න. සැබෑ වෙළඳසැල් URL සහ Affiliate links අනුමැතිය ලැබුණු පසු මෙහි සම්බන්ධ කෙරේ.</p><button onclick="closeModal();showCompare(${i})">මිල සසඳන්න</button>`;document.getElementById('modal').style.display='flex'}
 function closeModal(){document.getElementById('modal').style.display='none'}
 document.getElementById('search').addEventListener('input',applyFilters);document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter')applyFilters()});render(rows);showCompare(0);
-</script></body></html>
+
+const SUPABASE_URL="https://chaeheujsgrontzormpk.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_vc0rIJoDmj8ElY0cln7tng_v97Vnu_M";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const photoInput=document.getElementById('partPhoto');
+photoInput.addEventListener('change',previewPhoto);
+function setPartStatus(t){document.getElementById('partStatus').textContent=t}
+function previewPhoto(){const f=photoInput.files[0],box=document.getElementById('photoPreview');box.innerHTML='';if(!f)return;if(!['image/jpeg','image/png','image/webp'].includes(f.type)){photoInput.value='';setPartStatus('JPG, PNG හෝ WEBP ඡායාරූපයක් තෝරන්න.');return}if(f.size>5*1024*1024){photoInput.value='';setPartStatus('ඡායාරූපය 5MB ට වඩා අඩු විය යුතුයි.');return}const img=document.createElement('img');img.className='preview';img.src=URL.createObjectURL(f);box.appendChild(img)}
+function clearPreview(){document.getElementById('photoPreview').innerHTML='';setPartStatus('')}
+document.getElementById('partForm').addEventListener('submit',async function(e){
+e.preventDefault();const btn=this.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent='යවමින්...';setPartStatus('ඔබගේ ඉල්ලීම යවමින් පවතී. කරුණාකර රැඳී සිටින්න.');
+try{
+let photoPath=null;const f=photoInput.files[0];
+if(f){if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5*1024*1024)throw new Error('ඡායාරූපය JPG/PNG/WEBP සහ 5MB ට අඩු විය යුතුයි.');const ext=f.name.split('.').pop().toLowerCase();const path=`${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;const up=await db.storage.from('part-photos').upload(path,f,{contentType:f.type,upsert:false});if(up.error)throw up.error;photoPath=path}
+const row={customer_name:document.getElementById('customerName').value.trim(),vehicle_type:document.getElementById('vehicleType').value,vehicle_brand:document.getElementById('vehicleBrand').value.trim(),vehicle_model:document.getElementById('vehicleModel').value.trim(),manufacturing_year:document.getElementById('vehicleYear').value?Number(document.getElementById('vehicleYear').value):null,engine_code:document.getElementById('engineCode').value.trim(),chassis_number:document.getElementById('chassisNumber').value.trim(),part_number:document.getElementById('partNumber').value.trim(),part_name:document.getElementById('partName').value.trim(),part_condition:document.getElementById('partCondition').value,photo_url:photoPath,customer_phone:document.getElementById('customerPhone').value.trim(),request_status:'Pending'};
+const res=await db.from('part_requests').insert(row);if(res.error)throw res.error;
+setPartStatus('✅ ඔබගේ අමතර කොටස් ඉල්ලීම සාර්ථකව ලැබුණා. අපගේ කණ්ඩායම ඔබව සම්බන්ධ කරගැනීමට ඔබ ලබාදුන් දුරකථන අංකය භාවිතා කරනු ඇත.');this.reset();clearPreview();
+}catch(err){setPartStatus('❌ ඉල්ලීම යැවීමට නොහැකි වුණා: '+(err.message||'නැවත උත්සාහ කරන්න.'))}
+finally{btn.disabled=false;btn.textContent='ඉල්ලීම යවන්න'}
+});
+</script>
+</body></html>
